@@ -142,7 +142,7 @@ def main():
 
         # 10. offline: service worker caches everything, then app works with network off
         pg.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller", timeout=20000)
-        pg.wait_for_function("caches.open('shayanam-v0.2.0').then(c => c.keys()).then(k => k.length >= 25)", timeout=20000)
+        pg.wait_for_function("caches.open('shayanam-v0.2.1').then(c => c.keys()).then(k => k.length >= 25)", timeout=20000)
         pg.reload(); pg.wait_for_selector('#offlineMsg')
         pg.wait_for_function("document.querySelector('#offlineMsg').textContent.includes('इंटरनेटशिवायही')", timeout=10000)
         shot(pg, '07-settings')
