@@ -2,7 +2,7 @@
 'use strict';
 
 (function () {
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
   const C = window.SY_CONTENT;
   const I18N = window.SY_I18N;
   const LANGS = { mr: 'मराठी', hi: 'हिंदी', en: 'English' };
@@ -131,6 +131,7 @@
     const favs = S.favs.map(itemLink).filter(Boolean);
     return `
     <header class="hero">
+      ${moonBlock()}
       <p class="greet">${esc(greeting())}</p>
       <h1 class="wordmark">${esc(t('app.name'))}</h1>
       <p class="tagline">${esc(t('app.tagline'))}</p>
@@ -158,6 +159,29 @@
       </div>
     </section>`;
   }
+
+  // ---------------------------------------------------------------- living moon (tithi + nakshatra)
+  function panchang() {
+    const m = window.SyMoon.today();
+    const TN = I18N.tithiNames[S.lang] || I18N.tithiNames.en, NN = I18N.nakNames[S.lang] || I18N.nakNames.en;
+    const tName = (ti) => (ti === 30 ? TN[15] : TN[(ti <= 15 ? ti : ti - 15) - 1]);
+    return {
+      m, tithi: tName(m.tithi), now: m.nowTithi !== m.tithi ? tName(m.nowTithi) : '',
+      paksha: t(m.paksha === 'shukla' ? 'moon.shukla' : 'moon.krishna'), nak: NN[m.nakshatra],
+    };
+  }
+  function moonBlock() {
+    let p;
+    try { p = panchang(); } catch (e) { return ''; }
+    return `<figure class="moon-today" title="${esc(t('moon.note'))}">
+      <div class="moon-art" aria-hidden="true">${window.SyMoon.emblemSVG({ elong: p.m.elong, highlight: p.m.nakshatra, id: 'hm' })}</div>
+      <figcaption><span class="mt-label">${esc(t('moon.today'))}</span>
+        <strong>${esc(p.paksha)} · ${esc(p.tithi)}</strong>
+        <span>${esc(t('moon.nak', { n: p.nak }))}${p.now ? ' · ' + esc(t('moon.now', { t: p.now })) : ''}</span></figcaption>
+    </figure>`;
+  }
+  // keep the moon current while the app stays open (tithi/nakshatra change during the day)
+  setInterval(() => { if (route() === 'home') { const f = $('.moon-today'); if (f) f.outerHTML = moonBlock(); } }, 10 * 60 * 1000);
 
   function soundTile(s) {
     return `<div class="tile" data-tile="${esc(s.id)}">

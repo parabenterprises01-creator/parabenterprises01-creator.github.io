@@ -123,3 +123,25 @@ window.SY_I18N = {
     'audio.error': 'Could not start the sound. Please try again.',
   },
 };
+
+// ---------------- Panchang names ----------------
+(function (I) {
+  const T = {
+    mr: ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पौर्णिमा', 'अमावास्या'],
+    hi: ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा', 'अमावस्या'],
+    en: ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Purnima', 'Amavasya'],
+  };
+  const N = {
+    mr: ['अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशीर्ष', 'आर्द्रा', 'पुनर्वसू', 'पुष्य', 'आश्लेषा', 'मघा', 'पूर्वा फाल्गुनी', 'उत्तरा फाल्गुनी', 'हस्त', 'चित्रा', 'स्वाती', 'विशाखा', 'अनुराधा', 'ज्येष्ठा', 'मूळ', 'पूर्वाषाढा', 'उत्तराषाढा', 'श्रवण', 'धनिष्ठा', 'शततारका', 'पूर्वा भाद्रपदा', 'उत्तरा भाद्रपदा', 'रेवती'],
+    hi: ['अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा', 'पुनर्वसु', 'पुष्य', 'आश्लेषा', 'मघा', 'पूर्वा फाल्गुनी', 'उत्तरा फाल्गुनी', 'हस्त', 'चित्रा', 'स्वाति', 'विशाखा', 'अनुराधा', 'ज्येष्ठा', 'मूल', 'पूर्वाषाढ़ा', 'उत्तराषाढ़ा', 'श्रवण', 'धनिष्ठा', 'शतभिषा', 'पूर्वा भाद्रपद', 'उत्तरा भाद्रपद', 'रेवती'],
+    en: ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'],
+  };
+  const extra = {
+    mr: { 'moon.today': 'आजचा चंद्र', 'moon.shukla': 'शुक्ल पक्ष', 'moon.krishna': 'कृष्ण पक्ष', 'moon.nak': '{n} नक्षत्र', 'moon.now': 'आता {t}', 'moon.lit': '{p}% प्रकाशित', 'moon.note': 'तिथी आणि नक्षत्र सूर्योदयानुसार (महाराष्ट्र), फोनमध्येच मोजलेले.' },
+    hi: { 'moon.today': 'आज का चंद्रमा', 'moon.shukla': 'शुक्ल पक्ष', 'moon.krishna': 'कृष्ण पक्ष', 'moon.nak': '{n} नक्षत्र', 'moon.now': 'अभी {t}', 'moon.lit': '{p}% प्रकाशित', 'moon.note': 'तिथि और नक्षत्र सूर्योदय के अनुसार (महाराष्ट्र), फ़ोन में ही गणना।' },
+    en: { 'moon.today': 'Tonight\'s moon', 'moon.shukla': 'Shukla paksha (waxing)', 'moon.krishna': 'Krishna paksha (waning)', 'moon.nak': '{n} nakshatra', 'moon.now': 'now {t}', 'moon.lit': '{p}% lit', 'moon.note': 'Tithi and nakshatra at sunrise (Maharashtra), calculated on your phone.' },
+  };
+  for (const l of ['mr', 'hi', 'en']) Object.assign(I[l], extra[l]);
+  I.tithiNames = T;
+  I.nakNames = N;
+})(window.SY_I18N);

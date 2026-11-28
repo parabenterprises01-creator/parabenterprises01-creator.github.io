@@ -9,6 +9,7 @@ Founder: Mayuresh Parab · Parab Enterprises.
 ## What works
 | Area | Details |
 |---|---|
+| Living moon | Tonight's moon phase, tithi, paksha and nakshatra (ring of 27 with today's star lit); computed offline, checked against Drik Panchang to within minutes |
 | Home | Greeting, one-tap "आता झोपायचे आहे" (Om 432 + rain, 30-min timer), favourites, five pillars |
 | Sounds (नाद) | 3 drones/bells + 5 nature sounds, all original; mix one drone + one nature sound; separate volumes |
 | Mantras | 5 mantras (public-domain texts) with source and meaning in 3 languages; japa counter with progress ring; optional drone |
@@ -26,12 +27,14 @@ js/i18n.js              screen text (mr / hi / en)
 js/content.js           sounds, mantras, stories
 js/audio.js             gapless Web Audio engine, mixer, sleep timer
 js/app.js               screens, navigation, on-device state
+js/moon.js              tithi / nakshatra maths and moon drawing
 sw.js                   offline cache
 manifest.webmanifest    install details, icons
 audio/*.mp4             60-second seamless loops, AAC (generated)
 fonts/                  Poppins subset (SIL OFL) for Devanagari
 tools/gen_audio.py      re-creates every sound from scratch
-tools/gen_icons.py      builds icons from the founder's logo
+tools/gen_moon_icons.py builds the full-moon icons and logo card
+tools/gen_icons.py      (earlier) icons from the founder's crescent logo
 tests/test_app.py       end-to-end browser tests (Playwright)
 ```
 
@@ -41,6 +44,7 @@ python3 tools/gen_audio.py              # rebuild sounds (numpy, scipy, ffmpeg)
 python3 tools/gen_icons.py "logo 1.png" # rebuild icons
 python3 -m http.server 8000             # preview at http://localhost:8000
 python3 tests/test_app.py               # run all browser tests
+node --test tests/moon.test.js          # tithi / nakshatra maths vs panchang
 ```
 
 ## Before public launch
