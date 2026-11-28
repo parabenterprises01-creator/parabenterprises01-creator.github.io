@@ -67,6 +67,18 @@ def main():
         assert pg.is_visible('#player') and 'पाऊस' in pg.inner_text('#player')
         shot(pg, '03-playing')
 
+        # 2b. sleep choice: Om only, rain only, both
+        pg.click('#player [data-action=stopAll]'); pg.wait_for_function('!window.syAudio.state().playing')
+        pg.click('[data-sleepmix=om]'); assert 'ॐ नाद · ' in pg.inner_text('.sleep-now') and 'पाऊस' not in pg.inner_text('.sleep-now')
+        pg.click('[data-action=sleepNow]')
+        pg.wait_for_function("window.syAudio.state().nada === 'om-432' && window.syAudio.state().timerMinutes === 30", timeout=15000)
+        assert pg.evaluate('window.syAudio.state().nature') is None
+        pg.click('[data-sleepmix=rain]'); pg.click('[data-action=sleepNow]')
+        pg.wait_for_function("window.syAudio.state().nature === 'rain' && window.syAudio.state().nada === null", timeout=15000)
+        pg.click('[data-sleepmix=both]'); assert pg.get_attribute('[data-sleepmix=both]', 'aria-pressed') == 'true'
+        pg.click('[data-action=sleepNow]')
+        pg.wait_for_function("window.syAudio.state().nada === 'om-432' && window.syAudio.state().nature === 'rain'", timeout=15000)
+
         # 3. pause / resume / timer change / stop
         pg.click('#player [data-action=pause]'); pg.wait_for_function("window.syAudio.ctx.state === 'suspended'")
         pg.click('#player [data-action=resume]'); pg.wait_for_function("window.syAudio.ctx.state === 'running'")
