@@ -85,6 +85,7 @@ h1, h2 { font-weight: 600; margin: 0; }
 .ic.go { width: 34px; height: 34px; color: var(--gold2); }
 @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
+.sleep-mix { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .row-btn { margin-top: 12px; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 14px 18px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); min-height: 60px; }
 .row-btn span { display: grid; } .row-btn small { color: var(--muted); font-size: 14px; }
 

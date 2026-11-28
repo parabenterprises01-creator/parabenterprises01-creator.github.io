@@ -12,7 +12,7 @@
 
   // ---------------------------------------------------------------- state (this device only)
   const KEY = 'shayanam.v1';
-  const defaults = { lang: 'mr', onboarded: false, favs: [], last: null, vol: { nada: 0.8, nature: 0.6 }, font: 1, japa: {}, storyCat: 'all' };
+  const defaults = { lang: 'mr', onboarded: false, favs: [], last: null, vol: { nada: 0.8, nature: 0.6 }, font: 1, japa: {}, storyCat: 'all', sleepMix: 'both' };
   let S = { ...defaults };
   try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* storage unavailable */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
@@ -138,9 +138,11 @@
     </header>
     <button class="sleep-now" data-action="sleepNow">
       <span class="moon-orb" aria-hidden="true"></span>
-      <span class="sleep-text"><strong>${esc(t('home.sleepNow'))}</strong><small>${esc(t('home.sleepNowSub'))}</small></span>
+      <span class="sleep-text"><strong>${esc(t('home.sleepNow'))}</strong><small>${esc(t('home.sleepNowSub', { what: sleepWhat() }))}</small></span>
       ${icon('play', 'go')}
     </button>
+    <div class="sleep-mix"><span class="muted small">${esc(t('sleep.choose'))}</span>
+      <div class="seg" role="group" aria-label="${esc(t('sleep.choose'))}">${['om', 'rain', 'both'].map((k) => `<button data-sleepmix="${k}" aria-pressed="${S.sleepMix === k}">${esc(t('sleep.' + k))}</button>`).join('')}</div></div>
     ${last ? `<button class="row-btn" data-action="continue">${icon('moon')}<span><strong>${esc(t('home.continue'))}</strong><small>${esc([S.last.nada, S.last.nature].filter(Boolean).map((id) => L(soundById(id).name)).join(' + '))}</small></span></button>` : ''}
     <section>
       <h2 class="sec">${esc(t('fav.title'))}</h2>
@@ -158,6 +160,11 @@
         </${href ? 'a' : 'button'}>`).join('')}
       </div>
     </section>`;
+  }
+
+  // "Sleep now" plays Om drone, rain, or both (founder's request)
+  function sleepWhat() {
+    return S.sleepMix === 'om' ? t('sleep.om') : S.sleepMix === 'rain' ? t('sleep.rain') : `${t('sleep.om')} + ${t('sleep.rain')}`;
   }
 
   // ---------------------------------------------------------------- living moon (tithi + nakshatra)
@@ -389,16 +396,22 @@
       return;
     }
     if (d.japaReset) { S.japa[d.japaReset] = 0; save(); render(); return; }
+    if (d.sleepmix) { S.sleepMix = d.sleepmix; save(); render(); return; }
     if (d.storycat) { S.storyCat = d.storycat; save(); render(); return; }
     if (d.cat) { S.storyCat = d.cat; save(); return; }            // pillar link: let navigation continue
     if (d.lang) { S.lang = d.lang; save(); render(); return; }
     if (d.font) { S.font = Math.max(0.85, Math.min(1.5, +(S.font + Number(d.font) * 0.1).toFixed(2))); save(); const a = $('.story'); if (a) a.style.setProperty('--fs', S.font); return; }
     if (d.read) { if (reading) stopReading(); else startReading(storyById(d.read)); return; }
     switch (d.action) {
-      case 'sleepNow':
+      case 'sleepNow': {
         audio.ensure();
-        Promise.all([playSound(soundById('om-432')), playSound(soundById('rain'))]).then(() => audio.setTimer(30));
+        const wantOm = S.sleepMix !== 'rain', wantRain = S.sleepMix !== 'om';
+        if (!wantOm) audio.stop('nada');
+        if (!wantRain) audio.stop('nature');
+        Promise.all([wantOm && playSound(soundById('om-432')), wantRain && playSound(soundById('rain'))].filter(Boolean))
+          .then(() => audio.setTimer(30));
         return;
+      }
       case 'continue':
         audio.ensure();
         if (S.last.nada) playSound(soundById(S.last.nada));
