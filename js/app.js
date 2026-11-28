@@ -2,7 +2,7 @@
 'use strict';
 
 (function () {
-  const VERSION = '0.2.0';
+  const VERSION = '0.2.1';
   const C = window.SY_CONTENT;
   const I18N = window.SY_I18N;
   const LANGS = { mr: 'मराठी', hi: 'हिंदी', en: 'English' };
@@ -451,6 +451,14 @@
   }
 
   let swFailed = false;
+  // When a new version takes over, reload once so the screen shows it (not on first install).
+  if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded && !audio.state().playing) { reloaded = true; location.reload(); }
+    });
+  }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { if (route() === 'settings') setTimeout(checkOffline, 500); })
       .catch(() => { swFailed = true; });
