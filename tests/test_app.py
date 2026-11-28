@@ -52,6 +52,7 @@ def main():
         pg.click('[data-onblang=mr]'); pg.click('[data-action=onbStart]')
         assert pg.locator('#onb').count() == 0
         assert 'पाच आधारस्तंभ' in pg.inner_text('main')
+        assert pg.locator('.moon-today svg path').count() >= 27 and ('पक्ष' in pg.inner_text('.moon-today'))
         pg.wait_for_function("document.fonts.check('16px Poppins', 'शयनम्')")
         shot(pg, '02-home')
 
@@ -129,7 +130,7 @@ def main():
 
         # 10. offline: service worker caches everything, then app works with network off
         pg.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller", timeout=20000)
-        pg.wait_for_function("caches.open('shayanam-v0.1.0').then(c => c.keys()).then(k => k.length >= 25)", timeout=20000)
+        pg.wait_for_function("caches.open('shayanam-v0.2.0').then(c => c.keys()).then(k => k.length >= 25)", timeout=20000)
         pg.reload(); pg.wait_for_selector('#offlineMsg')
         pg.wait_for_function("document.querySelector('#offlineMsg').textContent.includes('इंटरनेटशिवायही')", timeout=10000)
         shot(pg, '07-settings')
