@@ -2,31 +2,75 @@
 <html lang="mr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>शयनम् · Shayanam</title>
-<meta name="description" content="शयनम् — मंत्र, नाद आणि शांत कथांसह भारतीय निद्रा-सोबती. Indian sleep companion with mantras, calm sounds and bedtime stories.">
-<meta name="theme-color" content="#0B1339">
-<meta name="color-scheme" content="dark">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="शयनम्">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="fonts/poppins-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/app.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>परब एंटरप्रायझेस · Parab Enterprises</title>
+<meta name="description" content="परब एंटरप्रायझेस — मराठी मातीतले मोबाईल ॲप्स: मालवणी जत्रा आणि शयनम्. Parab Enterprises — apps rooted in Marathi culture.">
+<link rel="icon" href="shayanam/icons/favicon-48.png">
+<style>
+  :root{ --bg:#fff8ec; --ink:#2a1608; --muted:#6b4a2b; --accent:#c2410c; --card:#ffffff; --line:#f0dcc0; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  header{ background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#f59e0b); color:#fff; padding:44px 20px 52px; text-align:center; }
+  header h1{ margin:0; font-size:clamp(28px,7vw,42px); letter-spacing:.5px; }
+  header p{ margin:8px 0 0; opacity:.92; font-size:17px; }
+  main{ max-width:760px; margin:-28px auto 0; padding:0 16px 40px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; gap:16px; align-items:center; margin-bottom:16px; box-shadow:0 6px 20px rgba(124,45,18,.08); }
+  .card img{ width:76px; height:76px; border-radius:18px; flex:none; object-fit:cover; }
+  .card h2{ margin:0 0 4px; font-size:21px; }
+  .card p{ margin:0 0 10px; color:var(--muted); font-size:15px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:8px; }
+  .btn{ display:inline-block; padding:8px 14px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-size:14px; font-weight:600; }
+  .btn.ghost{ background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
+  .tag{ display:inline-block; font-size:12px; background:#fef3c7; color:#92400e; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; }
+  section.contact{ background:#2a1608; color:#ffe9c7; border-radius:18px; padding:20px; margin-top:24px; }
+  section.contact h3{ margin:0 0 8px; color:#ffd166; }
+  section.contact a{ color:#fff; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; padding:10px 16px 30px; }
+</style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
-<main id="view" class="wrap" tabindex="-1"></main>
-<div id="player" class="player" hidden aria-live="polite"></div>
-<nav id="nav" class="nav" aria-label="Main"></nav>
-<div id="toast" class="toast" role="status" hidden></div>
-<script src="js/i18n.js"></script>
-<script src="js/content.js"></script>
-<script src="js/moon.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/app.js"></script>
+<header>
+  <h1>परब एंटरप्रायझेस</h1>
+  <p>मराठी मातीतले मोबाईल ॲप्स · Apps rooted in Marathi culture</p>
+</header>
+<main>
+  <div class="card">
+    <img src="malvani-jatra/icon.png" alt="मालवणी जत्रा">
+    <div>
+      <h2>🎪 मालवणी जत्रा <span class="tag">लवकरच Play Store वर</span></h2>
+      <p>आंगणेवाडी जत्रा, लुडो, बुद्धिबळ, स्नेक, बाईक रन, बबल, ब्रेन गेम आणि सुडोकू — ८ खेळ एकाच ॲपमध्ये, मालवणी निसर्ग आणि आवाजांसकट.</p>
+      <div class="btns">
+        <a class="btn" href="malvani-jatra/">माहिती पहा</a>
+        <a class="btn ghost" href="malvani-jatra/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="shayanam/icons/icon-192.png" alt="शयनम्">
+    <div>
+      <h2>🌙 शयनम् · Shayanam</h2>
+      <p>मंत्र, नाद आणि शांत कथांसह भारतीय निद्रा-सोबती — तुमची स्वप्ने, आमची साथ.</p>
+      <div class="btns">
+        <a class="btn" href="shayanam/">ॲप उघडा</a>
+        <a class="btn ghost" href="shayanam/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <section class="contact">
+    <h3>संपर्क · Contact</h3>
+    <div>📧 <a href="mailto:support.parabenterprises@gmail.com">support.parabenterprises@gmail.com</a></div>
+    <div>📞 <a href="tel:+919702130293">9702130293</a></div>
+    <div style="margin-top:8px;font-size:14px;opacity:.85">व्यवसायांसाठी ॲपमध्ये जाहिरात करायची असल्यास संपर्क करा.</div>
+  </section>
+</main>
+<footer>© 2026 परब एंटरप्रायझेस · Parab Enterprises (Udyam registered)</footer>
+<script>
+  // जुन्या (मुख्य पत्त्यावरच्या) शयनम् ची साफसफाई: तो service worker काढून टाकतो
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
+      if (new URL(r.scope).pathname === '/') r.unregister();
+    })).catch(()=>{});
+  }
+</script>
 </body>
 </html>
