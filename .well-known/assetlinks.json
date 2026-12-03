@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.parabenterprises01_creator.livesports",
+    "sha256_cert_fingerprints": ["5E:0B:56:00:FC:BB:17:24:EF:44:0B:76:00:97:F7:55:92:8B:CB:9D:35:90:A3:41:CC:D2:05:9A:A2:2C:F4:F7"]
+  }
+}]
