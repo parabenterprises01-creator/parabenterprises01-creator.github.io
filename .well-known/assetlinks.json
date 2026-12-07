@@ -13,5 +13,17 @@
         "26:95:0A:A4:8A:CC:AF:4B:34:72:B1:D2:BC:B6:BD:59:BD:41:A0:79:68:87:67:C6:A5:91:83:C0:33:1A:F5:68"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parabenterprises.smartbachpan",
+      "sha256_cert_fingerprints": [
+        "4C:F6:9E:9F:9E:9B:79:64:EE:C3:86:12:79:02:46:E3:18:2D:00:5E:8A:DC:BA:76:CE:1C:C4:62:32:F4:EC:26"
+      ]
+    }
   }
 ]
