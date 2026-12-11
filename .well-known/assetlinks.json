@@ -22,7 +22,8 @@
       "namespace": "android_app",
       "package_name": "com.parabenterprises.smartbachpan",
       "sha256_cert_fingerprints": [
-        "4C:F6:9E:9F:9E:9B:79:64:EE:C3:86:12:79:02:46:E3:18:2D:00:5E:8A:DC:BA:76:CE:1C:C4:62:32:F4:EC:26"
+        "4C:F6:9E:9F:9E:9B:79:64:EE:C3:86:12:79:02:46:E3:18:2D:00:5E:8A:DC:BA:76:CE:1C:C4:62:32:F4:EC:26",
+        "FA:82:6D:47:2C:9E:22:9C:0C:EF:84:7F:CF:2A:31:BB:A3:C8:72:99:7F:D9:1B:32:AF:99:8A:45:D3:91:A9:F8"
       ]
     }
   }
