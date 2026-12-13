@@ -206,3 +206,28 @@ section.card .sec { margin-top: 0; }
 
 @media (min-width: 700px) { .pillars, .tiles { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* voices of loved ones */
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.voice-row .add-voice { color: var(--gold2); }
+.vrow { flex-wrap: wrap; }
+.vrow .c-txt { flex: 1 1 140px; }
+.vbtns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vdel-ask { color: var(--gold2); }
+.row-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.pin-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 4px; }
+.pin-l, .fld { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pin { width: 8.5ch; min-height: 48px; font-size: 22px; letter-spacing: .35em; text-align: center; padding: 6px 8px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--ink); font-family: inherit; }
+.txt { width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); color: var(--ink); font: inherit; }
+.file-btn { position: relative; margin-top: 12px; width: 100%; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.btn.danger { background: transparent; border-color: #e0908a; color: #f3bdb8; }
+.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0 6px; }
+.vnotes { margin: 0; padding-left: 18px; }
+.vnotes li + li { margin-top: 6px; }
+.vprev { width: 100%; margin-top: 8px; }
+.rec-live { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.rec-dot { width: 14px; height: 14px; border-radius: 50%; background: #e0605a; animation: recpulse 1.3s ease-in-out infinite; }
+@keyframes recpulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+.rec-text { font-size: calc(21px * var(--fs, 1.2)); margin-top: 8px; }

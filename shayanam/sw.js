@@ -8,10 +8,10 @@
  */
 'use strict';
 
-const VERSION = 'shayanam-v0.2.1';
+const VERSION = 'shayanam-v0.4.0';
 const CORE = [
   './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'css/app.css',
-  'js/i18n.js', 'js/content.js', 'js/moon.js', 'js/audio.js', 'js/app.js',
+  'js/i18n.js', 'js/content.js', 'js/moon.js', 'js/audio.js', 'js/voices.js', 'js/app.js',
   'img/logo-card.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-48.png',
   'fonts/poppins-regular.woff', 'fonts/poppins-medium.woff', 'fonts/poppins-bold.woff',
