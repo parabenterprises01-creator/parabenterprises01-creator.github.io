@@ -26,5 +26,18 @@
         "FA:82:6D:47:2C:9E:22:9C:0C:EF:84:7F:CF:2A:31:BB:A3:C8:72:99:7F:D9:1B:32:AF:99:8A:45:D3:91:A9:F8"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parabenterprises.munimji",
+      "sha256_cert_fingerprints": [
+        "9A:17:A7:A6:04:95:71:40:4D:62:19:E2:1A:3C:11:42:39:1E:8E:86:EC:1E:7C:77:0F:47:BB:0E:AF:36:19:19",
+        "B9:1B:A1:FB:BD:DF:94:6F:A6:49:95:41:FF:F4:E5:BB:FD:DD:EA:5F:96:93:EA:40:5C:2D:E3:A4:0B:34:F1:14"
+      ]
+    }
   }
 ]
