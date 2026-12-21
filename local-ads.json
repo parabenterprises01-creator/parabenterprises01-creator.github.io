@@ -61,6 +61,18 @@
    "district": "रत्नागिरी",
    "text": "रिक्षा सर्विस  ट्रॅव्हल्स बुकिंग",
    "phone": "8459325927"
+  },
+  {
+   "cat": "shop",
+   "name": "Priya Collections",
+   "place": "ठाणे",
+   "village": "ठाणे",
+   "taluka": "ठाणे",
+   "district": "मुंबई / इतर",
+   "text": "Fashion accessories/ jewellery  Thane Maharashtra",
+   "phone": "9321656090",
+   "featured": true,
+   "board": true
   }
  ]
 }
