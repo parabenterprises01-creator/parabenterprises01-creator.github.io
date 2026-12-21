@@ -36,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto S
 .app h3{margin:0;font-size:18px;line-height:1.25}
 .app p{margin:2px 0 8px;color:var(--mut);font-size:14px;line-height:1.4}
 .bdg{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin:0 6px 6px 0;font-weight:600}
-.b-web{background:#dcfce7;color:#166534}.b-soon{background:#fef3c7;color:#92400e}.b-here{background:#e0e7ff;color:#3730a3}
+.b-web{background:#dcfce7;color:#166534}.b-play{background:#dcfce7;color:#166534}.b-soon{background:#fef3c7;color:#92400e}.b-here{background:#e0e7ff;color:#3730a3}
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit}
 .btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -71,14 +71,14 @@ const IC={"sb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
 const T={
 mr:{name:"परब एंटरप्रायझेस",tag:"कोकणातून, मराठी मातीतली ॲप्स",own:"आमची ॲप्स",biz:"व्यवसायासाठी",join:"आमच्यासोबत जोडा",
 ownL:"परब एंटरप्रायझेसची स्वतःची ॲप्स",bizL:"दुकान, ऑफिस आणि हिशोबासाठी ॲप्स (भागीदारांसोबत)",joinL:"तुम्हाला काय करायचे आहे ते निवडा",
-web:"वेबवर उपलब्ध",soon:"लवकरच Play Store वर",here:"तुम्ही हे ॲप वापरत आहात",open:"उघडा",soonB:"लवकरच",
+web:"वेबवर उपलब्ध",play:"Play Store वर उपलब्ध",getP:"▶ Play Store वरून घ्या",soon:"लवकरच Play Store वर",here:"तुम्ही हे ॲप वापरत आहात",open:"उघडा",soonB:"लवकरच",
 name_:"तुमचे नाव",place:"गाव / तालुका",msg:"थोडक्यात माहिती",send:"WhatsApp वर पाठवा",mail:"ईमेलने पाठवा",
 fine:"पाठवा दाबल्यावर WhatsApp उघडेल आणि हा मेसेज तुमच्या फोनवरून जाईल. ही माहिती आम्ही कुठेही साठवत नाही.",
 demo:"WhatsApp उघडत आहे… उघडले नाही तर हा मेसेज 9702130293 वर पाठवा:",need:"कृपया नाव आणि गाव लिहा.",
 contact:"संपर्क",rights:"© 2026 परब एंटरप्रायझेस · Udyam नोंदणीकृत"},
 en:{name:"Parab Enterprises",tag:"Apps from Konkan, rooted in Marathi soil",own:"Our apps",biz:"For business",join:"Join us",
 ownL:"Apps made by Parab Enterprises",bizL:"Apps for shops, offices and accounts (with partners)",joinL:"Choose what you would like to do",
-web:"Available on web",soon:"Coming soon on Play Store",here:"You are using this app",open:"Open",soonB:"Soon",
+web:"Available on web",play:"Available on Play Store",getP:"▶ Get it on Play Store",soon:"Coming soon on Play Store",here:"You are using this app",open:"Open",soonB:"Soon",
 name_:"Your name",place:"Village / taluka",msg:"A few words",send:"Send on WhatsApp",mail:"Send by email",
 fine:"When you tap send, WhatsApp opens and the message goes from your phone. We do not store this information anywhere.",
 demo:"Opening WhatsApp… If it did not open, send this message to 9702130293:",need:"Please write your name and village.",
@@ -86,7 +86,7 @@ contact:"Contact",rights:"© 2026 Parab Enterprises · Udyam registered"}};
 const OWN=[
 {k:"sb",img:IC.sb,n:{mr:"स्मार्ट बचपन",en:"Smart Bachpan"},d:{mr:"३ ते १२ वयाच्या मुलांसाठी खेळ, माहिती आणि व्यायाम: मराठी, हिंदी, इंग्रजी",en:"Games, knowledge and exercise for kids aged 3 to 12, in Marathi, Hindi and English"},url:"https://parabenterprises01-creator.github.io/smart-bachpan/",web:1},
 {k:"dpls",img:IC.dpls,n:{mr:"दिगंबर परब लाइव्ह स्पोर्ट्स",en:"Digambar Parab Live Sports"},d:{mr:"कोकणातील क्रिकेट स्पर्धांचे लाइव्ह स्कोअर, निकाल आणि गुणतक्ता",en:"Live scores, results and points tables for Konkan cricket tournaments"},url:"https://parabenterprises01-creator.github.io/live-sports/",web:1},
-{k:"mj",img:IC.mj,n:{mr:"मालवणी जत्रा",en:"Malvani Jatra"},d:{mr:"आंगणेवाडी जत्रा, लुडो, बुद्धिबळ आणि आणखी खेळ, मालवणी रंगात",en:"Anganewadi jatra, Ludo, Chess and more games in Malvani style"},url:"https://parabenterprises01-creator.github.io/malvani-jatra/",web:0},
+{k:"mj",img:IC.mj,n:{mr:"मालवणी जत्रा",en:"Malvani Jatra"},d:{mr:"आंगणेवाडी जत्रा, लुडो, बुद्धिबळ आणि आणखी खेळ, मालवणी रंगात",en:"Anganewadi jatra, Ludo, Chess and more games in Malvani style"},url:"https://parabenterprises01-creator.github.io/malvani-jatra/",web:0,play:"https://play.google.com/store/apps/details?id=com.parabenterprises.malvanijatra"},
 {k:"sh",img:IC.sh,n:{mr:"शयनम्",en:"Shayanam"},d:{mr:"मंत्र, नाद आणि शांत कथांसह झोपेचा सोबती",en:"A sleep companion with mantras, sounds and calm stories"},url:"https://parabenterprises01-creator.github.io/shayanam/",web:0}];
 const BIZ=[
 {k:"mu",ltr:"मु",bg:"#0f766e",n:{mr:"मुनीमजी",en:"Munim Ji"},d:{mr:"तुमचा वैयक्तिक ऑडिटर: रोजचा हिशोब, उधारी, CA साठी अहवाल",en:"Your personal auditor: daily accounts, credit, reports for your CA"},url:"https://parabenterprises01-creator.github.io/munimji/",web:1},
@@ -105,8 +105,8 @@ const q=new URLSearchParams(location.search);if(q.get("tab")=="join")tab="join";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function card(a){const t=T[L];const icon=a.img?`<img src="${a.img}" alt="">`:`<div class="ltr" style="background:${a.bg}">${a.ltr}</div>`;
- const b=(a.k===from?`<span class="bdg b-here">${t.here}</span>`:"")+(a.web?`<span class="bdg b-web">${t.web}</span>`:"")+`<span class="bdg b-soon">${t.soon}</span>`;
- const btn=a.web?`<a class="btn" href="${a.url}" target="_blank" rel="noopener">${t.open}</a>`:(a.url?`<a class="btn ghost" href="${a.url}" target="_blank" rel="noopener">${L=="mr"?"माहिती":"Info"}</a>`:`<button class="btn" disabled>${t.soonB}</button>`);
+ const b=(a.k===from?`<span class="bdg b-here">${t.here}</span>`:"")+(a.web?`<span class="bdg b-web">${t.web}</span>`:"")+(a.play?`<span class="bdg b-play">${t.play}</span>`:`<span class="bdg b-soon">${t.soon}</span>`);
+ const btn=(a.play?`<a class="btn" href="${a.play}" target="_blank" rel="noopener">${t.getP}</a> `:"")+(a.web?`<a class="btn" href="${a.url}" target="_blank" rel="noopener">${t.open}</a>`:(a.url?`<a class="btn ghost" href="${a.url}" target="_blank" rel="noopener">${L=="mr"?"माहिती":"Info"}</a>`:`<button class="btn" disabled>${t.soonB}</button>`));
  return `<div class="app">${icon}<div><h3>${a.n[L]}</h3><p>${a.d[L]}</p>${b}<div>${btn}</div></div></div>`}
 function render(){const t=T[L];document.documentElement.lang=L;
  $("#t_name").textContent=t.name;$("#t_tag").textContent=t.tag;
