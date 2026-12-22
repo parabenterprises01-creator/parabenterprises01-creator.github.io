@@ -39,5 +39,17 @@
         "B9:1B:A1:FB:BD:DF:94:6F:A6:49:95:41:FF:F4:E5:BB:FD:DD:EA:5F:96:93:EA:40:5C:2D:E3:A4:0B:34:F1:14"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parabenterprises.shayanam",
+      "sha256_cert_fingerprints": [
+        "7D:DF:29:4C:E1:F5:A1:B8:28:8D:9A:02:02:85:1B:EC:0C:28:93:66:01:8F:97:43:14:B0:16:AA:A9:AE:F6:9D"
+      ]
+    }
   }
 ]
